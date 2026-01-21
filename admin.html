@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/categories.js"></script>
+    <script src="js/courses.js"></script>
+</head>
+<body onload="loadCategories();">
+    <div id="wrapper">
+        <div id="header">
+            
+        </div>
+        <div id="sidebar">
+            <div class="logo">E-Learning</div>
+            <ul class="nav-links">
+                <li class="active">Dashboard</li>
+                <li>Courses</li>
+                <li>Categories</li>
+                <li>Users</li>
+                <li>Progress</li>
+            </ul>
+        </div>
+
+        <div id="main-content">
+            
+            <div id="top-bar">
+                <input class="search-box" type="text" placeholder="Search...">
+                <div class="user-profile">Ahmed [Logutt]</div>
+                <div class="clear"></div>
+            </div>
+            <div class="container">
+                <h1>Welcome, Admin Ahmed!</h1>
+                
+                <div class="row">
+                    <h3>Overview</h3>
+                    <div class="card">120 Students</div>
+                    <div class="card">25 Courses</div>
+                    <div class="card">85 Enrollments</div>
+                    <div class="card">30 Wishlist</div>
+                    <div class="clear"></div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="panel half">
+                <div style="float: left;"><h3>Manage Courses</h3></div>
+                <div style="float: right;">
+                    <button onclick="window.location.href='add-course.html'">+ Add New Course</button>
+                </div>
+                <div class="clear"></div>
+
+                <table border="1" width="100%" id="coursesTable" style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Instructor</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesTableBody">
+                        </tbody>
+                </table>
+            </div>
+
+                    <div class="panel half">
+                        <h3> Manage Courses Categories </h3>
+                        <form>
+                            <input class="search-box" type="text" required name="newCategory" id="newCategory" placeholder="New Category Name..." onkeypress="if (event.key === 'Enter')addCategory(event);">
+                            <input class="" type="submit" value="Add category" onclick="addCategory(event)">
+                            <span id="categoryNameError" hidden>Invalid, must be words (may be separated by space).</span><br />
+                            <span id="categoryExistError" hidden>Invalid, category already exists.</span><br />
+                        </form>
+                        <ul id="categoryList"></ul>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="bottom-content">
+            <h3>System Logs or Footer Information</h3>
+            <p>This area will now always stay below the content and the sidebar.</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+</body>
+</html>
