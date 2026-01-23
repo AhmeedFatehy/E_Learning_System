@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="../css/profile.css">
+    <script src="../js/profile.js" defer></script>
+</head>
+<body onload="initProfile()">
+
+<!-- Header -->
+<div class="header">
+    <h2 class="logo">E-Learning System</h2>
+    <div class="right">
+        <span id="studentName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="clear"></div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <ul>
+        <li><a href="student_dashboard.html">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="profile.html" class="active">Profile</a></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+    <h3>My Profile</h3>
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+        <div class="profile-pic">
+            <img id="profileImage" src="../images/profile.png" alt="Profile Picture" 
+                 onclick="document.getElementById('uploadImage').click()">
+            <input type="file" id="uploadImage" style="display:none" onchange="changeProfilePic(event)">
+        </div>
+
+        <div class="profile-info">
+            <label>Name: <input type="text" id="studentFullName"></label>
+            <label>Email: <input type="email" id="studentEmail"></label>
+            <label>Phone: <input type="text" id="studentPhone"></label>
+            <button onclick="saveProfile()">Save Changes</button>
+        </div>
+    </div>
+
+    <!-- Change Password Section -->
+    <h4>Change Password</h4>
+    <div class="password-section">
+        <label>Current Password: <input type="password" id="currentPassword"></label>
+        <label>New Password: <input type="password" id="newPassword"></label>
+        <label>Confirm New Password: <input type="password" id="confirmPassword"></label>
+        <button onclick="changePassword()">Update Password</button>
+    </div>
+</div>
+
+</body>
+</html>

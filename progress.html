@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Progress</title>
+    <link rel="stylesheet" href="../css/courses.css">
+    <link rel="stylesheet" href="../css/progress.css">
+    <script src="../js/progress.js" defer></script>
+</head>
+<body onload="initProgress()">
+
+<!-- Header -->
+<div class="header">
+    <h2 class="logo">E-Learning System</h2>
+    <div class="right">
+        <span id="studentName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <ul>
+        <li><a href="student_dashboard.html">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="progress.html" class="active">Progress</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <h3>My Progress</h3>
+    <div id="progressContainer">
+        <!-- JS سيضيف كل الكورسات هنا -->
+    </div>
+</div>
+
+</body>
+</html>
