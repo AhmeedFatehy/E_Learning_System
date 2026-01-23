@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <link rel="stylesheet" href="../css/courses.css">
+    <script src="../js/courses_std.js" defer></script>
+</head>
+
+<body onload="initCourses()">
+
+<div class="header">
+    <h2 class="logo">E-Learning System</h2>
+    <div class="right">
+        <span id="studentName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="sidebar">
+    <ul>
+        <li><a href="student_dashboard.html">Dashboard</a></li>
+        <li><a href="courses.html" class="active">Courses</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</div>
+
+<div class="content">
+    <h3>Available Courses</h3>
+
+    <input type="text" id="courseSearch" placeholder="Search courses..." onkeyup="searchCourses()">
+
+    <select id="priceFilter" onchange="filterCourses()">
+        <option value="all">All</option>
+        <option value="free">Free</option>
+        <option value="paid">Paid</option>
+    </select>
+
+    <div id="coursesList"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="css/style_dash.css">
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body onload="initDashboard()">
+
+<!-- Header -->
+<div class="header">
+    <h2 class="logo">E-Learning System</h2>
+    <div class="right">
+        <span id="studentName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="clear"></div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <ul>
+        <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+
+    <!-- Overview -->
+    <div class="card">
+        <h3>Overview</h3>
+        <table width="100%" cellpadding="10">
+            <tr>
+                <td class="stat total">
+                    <h2 id="totalCourses">0</h2>
+                    <p>Total Courses</p>
+                </td>
+                <td class="stat completed">
+                    <h2 id="completedCourses">0</h2>
+                    <p>Completed</p>
+                </td>
+                <td class="stat progress">
+                    <h2 id="inProgressCourses">0</h2>
+                    <p>In Progress</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Recent Activities -->
+    <div class="card">
+        <h3>Recent Activities</h3>
+        <ul id="recentActivities"></ul>
+        <div id="noCoursesMessage" style="display:none; margin-top:10px;">
+            <p>No courses enrolled yet.</p>
+            <button onclick="window.location.href='courses.html'">Browse Courses</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

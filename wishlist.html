@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Wishlist</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/wishlist.css">
+    <script src="../js/wishlist.js"></script>
+</head>
+<body onload="initWishlist();">
+
+<!-- Header -->
+<div class="header">
+    <h2 class="logo">E-Learning System</h2>
+    <div class="right">
+        <span id="studentName"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <div class="clear"></div>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <ul>
+        <li><a href="student_dashboard.html">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="wishlist.html" class="active">Wishlist</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="profile.html">Profile</a></li>
+    </ul>
+</div>
+
+<!-- Content -->
+<div class="content">
+    <h3>My Wishlist</h3>
+    <table id="wishlistTable">
+        <tr>
+            <th>Course Name</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    </table>
+    <p id="emptyMessage" style="display:none;">No courses in your wishlist.</p>
+</div>
+
+</body>
+</html>

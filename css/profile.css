@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+}
+
+/* Header */
+.header {
+     background-color: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+    height: 50px;
+    overflow: hidden;
+   
+}
+.header .logo {
+    float: left;
+}
+.header .right {
+    float: right;
+}
+.logout-btn {
+    background-color: #990014;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+.logout-btn:hover {
+    background-color: #c0392b;
+}
+.clear { clear: both; }
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    float: left;
+    background-color: #34495e;
+    min-height: 100vh;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar li a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+}
+.sidebar li a.active, .sidebar li a:hover {
+    background-color: #101333;
+}
+
+/* Content */
+.content {
+    margin-left: 210px;
+    padding: 20px;
+    background-color: #fff;
+    min-height: 80vh;
+}
+
+/* Profile Section */
+.profile-section {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.profile-pic img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 2px solid #2980b9;
+}
+
+.profile-info label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.profile-info input {
+    width: 250px;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+/* Password Section */
+.password-section label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.password-section input {
+    width: 250px;
+    padding: 5px;
+    margin-left: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    background-color: #2980b9;
+    color: white;
+    margin-top: 10px;
+}
+button:hover {
+    background-color: #1c5980;
+}
