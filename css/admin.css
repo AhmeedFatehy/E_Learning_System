@@ -13,23 +13,26 @@ body, html {
 }
 
 #wrapper {
-    width: 100%;
+    width: 97%;
     min-height: 100%;
 }
 
 /* Sidebar Styling */
 #sidebar {
-    width: 200px;
+    width: 15%;
     background-color: #2d3e61;
     color: #ffffff;
     float: left;
     min-height: 100vh; /* Simulated height */
 }
 
-#sidebar .logo {
-    padding: 30px 20px;
-    font-size: 20px;
+#top-bar .logo {
+    float: left;
+    margin-top: 3%;
+    margin-left: 2%;
     font-weight: bold;
+    font-size: 30px;
+    color: white;
 }
 
 .nav-links {
@@ -58,21 +61,20 @@ body, html {
 
 /* Main Section Styling */
 #main-content {
-    margin-left: 200px; /* Pushes content past the sidebar */
+    text-align: center;
     padding: 20px;
     min-height: 100vh;
     overflow: hidden;
 }
 
 #top-bar {
-    padding: 15px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #ddd;
+    height: 6em;
+    background-color: #2d3e61;
 }
 
 .search-box {
     float: left;
-    width: 40%;
+    width: 50%;
     background: #f0f0f0;
     padding: 5px;
     border-radius: 5px;
@@ -93,13 +95,13 @@ body, html {
 .card {
     background: #2b72bf;
     border: 1px solid #e0e0e0;
-    padding: 20px;
+    padding: 1em;
     text-align: center;
-    margin-left: 2%;
-    margin-right: 2%;
+    margin-left: 5%;
     float: left;
     width: 15%;
     text-align: center;
+    border-radius: 1em;
 }
 
 .panel {
@@ -128,10 +130,102 @@ body, html {
 #categoryList{
     list-style: none;
     font-weight: bold;
-
 }
 
 .editCategory{
     border-radius: 5px;
     background-color: #4e7df2;
+}
+
+.course-card-item {
+    border-radius: 5px;
+    border-left: 5px solid #4e7df2; /* Adds a nice accent color */
+}
+
+.course-card-item:hover {
+    background-color: #f0f4ff;
+}
+
+.course-card-item button {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+/* --- Category List (Admin Dashboard) --- */
+#categoryList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#categoryList li {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+#categoryList li:hover {
+    background: #f4f7fe;
+}
+
+#categoryList h4 {
+    color: #333;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* --- Global Buttons --- */
+button, input[type="submit"] {
+    background-color: #4e7df2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #3563d9;
+}
+
+.delete-btn {
+    background-color: #ff4d4d;
+    float: right;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.logout-btn {
+    background-color: #ff4d4d;
+    float: right;
+    margin-right: 2em;
+    margin-top: 2em;
+    font-size: 15px;
+}
+
+
+.edit-btn {
+    background-color: #2d3e61;
+    float: right;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+
+.error-message {
+    color: #d9534f;        /* Professional Red */
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 5px;
+    display: none;        /* Takes full width to push other elements down */
+    background-color: #fce4e4; /* Light pink background */
+    padding: 5px 10px;
+    border-left: 4px solid #d9534f;
+    border-radius: 3px;
 }
