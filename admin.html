@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- <script>
+        (function() {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+            if (!loggedInUser) {
+                alert("Access Denied. Please log in first.");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (loggedInUser.role !== 'admin') {
+                alert("Access Denied. Admins only.");
+                window.location.href = 'index.html'; // Redirect students to the landing page
+            }
+        })();
+    </script> -->
+    <script src="auth.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/courses.js" defer></script>
+</head>
+<body onload="loadCategories(); displayCourses();">
+    <div id="top-bar">
+        <span class="logo">E-Learning</span>
+
+        <div class="user-profile">
+            <button class="logout-btn" style="background-color: rgb(167, 52, 52);" onclick="logout()">Logout</button>
+        </div>
+        <div class="clear"></div>   
+    </div>
+    <div id="wrapper">
+        <div id="sidebar">
+            <ul class="nav-links">
+                <li class="active">Dashboard</li>
+                <li>Courses</li>
+                <li>Categories</li>
+                <li>Users</li>
+                <li>Progress</li>
+            </ul>
+        </div>
+        
+        <div id="main-content">
+            
+            <div class="container">
+                <h1>Welcome, Admin Ahmed!</h1>
+                
+                <div class="row">
+                    <h3>Overview:</h3>
+                    <div class="card">120 Students</div>
+                    <div class="card">25 Courses</div>
+                    <div class="card">85 Enrollments</div>
+                    <div class="card">30 Wishlist</div>
+                    <div class="clear"></div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="panel half">
+                        <div style="float: left;"><h3>Manage Courses</h3></div>
+                        <div style="float: right;">
+                            <button onclick="window.location.href='add-course.html'">+ New Course</button>
+                        </div>
+                        <div class="clear"></div>
+
+                        <div id="courseListContainer" style="margin-top: 15px;">
+                            </div>
+                    </div>
+
+                    <div class="panel half">
+                        <h3> Manage Courses Categories </h3>
+                        <form>
+                            <input class="search-box" type="text" required name="newCategory" id="newCategory" placeholder="New Category Name..." onkeypress="if (event.key === 'Enter')addCategory(event);">
+                            <input style="float: right;" type="submit" value="Add category" onclick="addCategory(event)">
+                            <div class="clear"></div>
+                            <div id="errorContainer">
+                                <span id="categoryNameError" class="error-message">
+                                    ⚠️ Invalid: Use letters only (spaces allowed).
+                                </span>
+                                <span id="categoryExistError" class="error-message">
+                                    ⚠️ Error: This category already exists.
+                                </span>
+                            </div>
+                        </form>
+                        <ul id="categoryList"></ul>
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="bottom-content">
+            <h3>System Logs or Footer Information</h3>
+            <p>This area will now always stay below the content and the sidebar.</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+</body>
+</html>

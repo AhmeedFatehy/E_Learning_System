@@ -1,0 +1,107 @@
+/* --- Form Styling for Add/Edit Pages --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid #ddd;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #2d3e61;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 95%; /* Leaves room for padding */
+    padding: 8px;
+    border: 1px solid #ccc;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Content Section (Videos/PDFs) --- */
+#contentSection {
+    background: #f9f9f9;
+    padding: 15px;
+    border: 1px dashed #bbb;
+    margin-top: 20px;
+}
+
+#contentInputArea input, #contentInputArea select {
+    width: 28%;
+    display: inline-block;
+    margin-right: 1%;
+}
+
+#contentListPreview {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#contentListPreview li {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 8px;
+    font-size: 14px;
+}
+
+/* --- Category List (Admin Dashboard) --- */
+#categoryList {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#categoryList li {
+    background: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px;
+    margin-bottom: 5px;
+}
+
+#categoryList li:hover {
+    background: #f4f7fe;
+}
+
+#categoryList h4 {
+    color: #333;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* --- Global Buttons --- */
+button, input[type="submit"] {
+    background-color: #4e7df2;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #3563d9;
+}
+
+.delete-btn {
+    background-color: #ff4d4d;
+    float: right;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background-color: #2d3e61;
+    float: right;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-right: 5px;
+}
