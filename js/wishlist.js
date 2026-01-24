@@ -1,6 +1,4 @@
-// ==============================
 // Initialize Wishlist Page
-// ==============================
 function initWishlist() {
     let student = JSON.parse(localStorage.getItem("loggedInUser") || '{"id":1,"name":"Nesma"}');
     localStorage.setItem("loggedInUser", JSON.stringify(student));
@@ -13,9 +11,7 @@ function initWishlist() {
     loadWishlist();
 }
 
-// ==============================
 // Load Wishlist
-// ==============================
 function loadWishlist() {
     let student = JSON.parse(localStorage.getItem("loggedInUser"));
     let wishlist = JSON.parse(localStorage.getItem("wishlist_" + student.id) || "[]");
@@ -48,9 +44,7 @@ function loadWishlist() {
     });
 }
 
-// ==============================
 // Remove from Wishlist
-// ==============================
 function removeItem(courseId) {
     let student = JSON.parse(localStorage.getItem("loggedInUser"));
     let wishlist = JSON.parse(localStorage.getItem("wishlist_" + student.id) || "[]");
@@ -58,9 +52,7 @@ function removeItem(courseId) {
     localStorage.setItem("wishlist_" + student.id, JSON.stringify(wishlist));
     loadWishlist();
 }
-// ==============================
 // Show Payment Form with Validation
-// ==============================
 function showPaymentForm(courseId) {
     let student = JSON.parse(localStorage.getItem("loggedInUser"));
     let courses = JSON.parse(localStorage.getItem("courses") || "[]");
@@ -86,9 +78,7 @@ function showPaymentForm(courseId) {
     document.body.appendChild(div);
 }
 
-// ==============================
 // Buy / Enroll with Validation
-// ==============================
 function buyCourse(courseId) {
     let student = JSON.parse(localStorage.getItem("loggedInUser"));
     let courses = JSON.parse(localStorage.getItem("courses") || "[]");
@@ -134,21 +124,17 @@ function buyCourse(courseId) {
 
     removeItem(courseId);
     closePaymentBox();
-    alert("تم الاشتراك بنجاح في " + course.title);
+    alert("Successfully enrolled in " + course.title);
 }
 
 
-// ==============================
 // Close Payment Box
-// ==============================
 function closePaymentBox() {
     let div = document.getElementById("paymentContainer");
     if(div) div.remove();
 }
 
-// ==============================
-// Buy / Enroll
-// ==============================
+// Buy / Enroll 
 function buyCourse(courseId) {
     let student = JSON.parse(localStorage.getItem("loggedInUser"));
     let courses = JSON.parse(localStorage.getItem("courses") || "[]");
@@ -168,9 +154,7 @@ function buyCourse(courseId) {
     alert("Enrolled in " + course.title);
 }
 
-// ==============================
 // Logout
-// ==============================
 function logout() {
     localStorage.removeItem("loggedInUser");
     window.location.href = "../login.html";

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <!-- <script>
+        (function() {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+
+            if (!loggedInUser) {
+                alert("Access Denied. Please log in first.");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (loggedInUser.role !== 'admin') {
+                alert("Access Denied. Admins only.");
+                window.location.href = 'index.html'; // Redirect students to the landing page
+            }
+        })();
+    </script> -->
+    <script src="js/profile.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/courses.js" defer></script>
+</head>
+<body onload="displayUsers()">
+    <div id="top-bar">
+        <span class="logo">E-Learning</span>
+
+        <div class="user-profile">
+            <button class="logout-btn" style="background-color: rgb(167, 52, 52);" onclick="logout()">Logout</button>
+        </div>
+        <div class="clear"></div>   
+    </div>
+    <div id="wrapper">
+        <div id="sidebar">
+            <ul class="nav-links">
+                <li onclick="window.location.href='admin.html'">Dashboard</li>
+                <li>Courses</li>
+                <li>Categories</li>
+                <li class="active">Users</li>
+                <li>Progress</li>
+            </ul>
+        </div>
+        
+        <div id="main-content">
+            <div class="container">
+                <button onclick="window.location.href='admin.html'">&larr; Back to Dashboard</button>
+                <h2>System Users</h2>
+
+                <div class="filter-section">
+                    <input type="text" id="userSearch" placeholder="Search by name or email..." onkeyup="displayUsers()" class="search-box">
+                    <select id="roleFilter" onchange="displayUsers()">
+                        <option value="all">All Roles</option>
+                        <option value="student">Students</option>
+                        <option value="admin">Admins</option>
+                    </select>
+                </div>
+
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody"></tbody>
+                </table>
+            </div>
+
+            <script src="js/admin-users.js"></script>
+        </div>
+        <div class="bottom-content">
+            <h3>System Logs or Footer Information</h3>
+            <p>This area will now always stay below the content and the sidebar.</p>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+</body>
+</html>

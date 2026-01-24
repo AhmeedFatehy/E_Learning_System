@@ -187,6 +187,7 @@ button, input[type="submit"] {
     padding: 10px 15px;
     cursor: pointer;
     font-weight: bold;
+    border-radius: 5px;
 }
 
 button:hover, input[type="submit"]:hover {
@@ -228,4 +229,69 @@ button:hover, input[type="submit"]:hover {
     padding: 5px 10px;
     border-left: 4px solid #d9534f;
     border-radius: 3px;
+}
+
+/* User Table Styling */
+#userTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: none; /* Removing the ugly default border */
+}
+
+#userTable th, #userTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+#userTable thead tr {
+    background-color: #4e7df2;
+    color: white;
+}
+
+#userTable tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Centering the Actions Cell */
+.actions-cell {
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Role Badges */
+.role-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.role-badge.admin {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.role-badge.student {
+    background-color: #e3f2fd;
+    color: #1976d2;
+}
+
+/* Specific Delete Button Styling for Table */
+.table-delete-btn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.table-delete-btn:hover {
+    background-color: #cc0000;
 }

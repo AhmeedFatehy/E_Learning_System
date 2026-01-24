@@ -72,13 +72,17 @@
                         <option value="pdf">PDF Link</option>
                     </select>
                     <input type="url" id="contentUrl" placeholder="URL Link">
-                    <button type="button" onclick="addContentToList()">Add to Course</button>
+                    <br>
+                    <br>
+                    <button type="button" onclick="addContentToTemp(event)">Add to Course</button>
                 </div>
                 
                 <ul id="contentListPreview"></ul>
             </div>
-
             <br>
+            <div id="courseErrorContainer" class="error-message" style="margin-bottom: 15px; display: none;">
+                <span id="courseErrorText"></span>
+            </div>
             <button type="submit" onclick="saveCourse(event, false)">Save Course</button>
         </form>
     </div>

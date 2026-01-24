@@ -1,7 +1,7 @@
 // ==============================
 // Default Courses
 // ==============================
-const defaultCourses = [
+/* const defaultCourses = [
     {
         id: 1,
         title: "HTML",
@@ -25,10 +25,9 @@ const defaultCourses = [
 if (!localStorage.getItem("courses")) {
     localStorage.setItem("courses", JSON.stringify(defaultCourses));
 }
+ */
 
-// ==============================
 // Utilities
-// ==============================
 function getLoggedInStudent() {
     return JSON.parse(localStorage.getItem("loggedInUser"));
 }
@@ -38,9 +37,7 @@ function getStudentCourses(studentId) {
     return data ? JSON.parse(data) : [];
 }
 
-// ==============================
 // Initialize Courses Page
-// ==============================
 function initCourses() {
     const student = getLoggedInStudent();
     document.getElementById("studentName").innerText = "Welcome, " + student.name;
@@ -58,9 +55,7 @@ function initCourses() {
     displayCourses();
 }
 
-// ==============================
 // Display Courses (No contents here)
-// ==============================
 function displayCourses(listData) {
     const student = getLoggedInStudent();
     const courses = listData || JSON.parse(localStorage.getItem("courses") || "[]");
@@ -75,10 +70,10 @@ function displayCourses(listData) {
         container.innerHTML += `
 <div class="card">
     <img src="${image}" class="course-img">
-    <h4>${course.title}</h4>
+    <h4>${course.title} | By ${course.instructorName}</h4>
     <p>${course.description}</p>
     <p><b>Duration:</b> ${course.duration}</p>
-    <p><b>Price:</b> ${course.price === 0 ? "Free" : "$" + course.price}</p>
+    <p><b>Price:</b> ${course.price === 0 ? "Free" : "EGP" + course.price}</p>
 
     <button class="wish-btn" onclick="addToWishlist(${course.id})" ${isEnrolled ? "disabled" : ""}>Wishlist</button>
     <button class="enroll-btn" onclick="showPaymentForm(${course.id})" ${isEnrolled ? "disabled" : ""}>Enroll</button>
@@ -95,9 +90,7 @@ function displayCourses(listData) {
     });
 }
 
-// ==============================
 // Search & Filter
-// ==============================
 function searchCourses() {
     const q = document.getElementById("courseSearch").value.toLowerCase();
     const courses = JSON.parse(localStorage.getItem("courses") || "[]");
@@ -114,9 +107,7 @@ function filterCourses() {
     displayCourses(result);
 }
 
-// ==============================
 // Wishlist
-// ==============================
 function addToWishlist(courseId) {
     const student = getLoggedInStudent();
     let wishlist = JSON.parse(localStorage.getItem("wishlist_" + student.id) || "[]");
@@ -126,12 +117,12 @@ function addToWishlist(courseId) {
         wishlist.push(course);
         localStorage.setItem("wishlist_" + student.id, JSON.stringify(wishlist));
         alert("Added to wishlist");
+    } else {
+        alert("Already added to your wishlist!!")
     }
 }
 
-// ==============================
 // Cancel Enrollment
-// ==============================
 function cancelEnrollment(courseId) {
     const student = getLoggedInStudent();
     let enrolled = JSON.parse(localStorage.getItem("studentCourses_" + student.id) || "[]");
@@ -148,9 +139,8 @@ function cancelEnrollment(courseId) {
     displayCourses(); // Refresh list
     alert("Enrollment Cancelled...");
 }
-// ==============================
+
 // Payment / Enroll
-// ==============================
 function showPaymentForm(courseId) {
     const student = getLoggedInStudent();
     const courses = JSON.parse(localStorage.getItem("courses") || "[]");
@@ -189,6 +179,19 @@ function processPayment(courseId, isFree = false) {
             alert("Please enter cardholder name");
             return;
         }
+    }
+
+    // Remove from wishlist, if found
+    let wishlist = JSON.parse(localStorage.getItem("wishlist_" + student.id) || "[]");
+    const initialLength = wishlist.length;
+    
+    // Filter out the course being enrolled
+    wishlist = wishlist.filter(c => c.id !== courseId);
+    
+    // Only update localStorage if the course was actually in the wishlist
+    if (wishlist.length !== initialLength) {
+        localStorage.setItem("wishlist_" + student.id, JSON.stringify(wishlist));
+        console.log("Course removed from wishlist upon enrollment.");
     }
 
     studentCourses.push({ id: course.id, title: course.title, progress: 0 });
