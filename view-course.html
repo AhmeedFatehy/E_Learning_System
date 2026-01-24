@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Player</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        #player-container { display: flex; height: 90vh; margin-top: 20px; }
+        #playlist-sidebar { width: 300px; background: #f4f4f4; border-right: 1px solid #ddd; overflow-y: auto; padding: 15px; }
+        #content-display { flex-grow: 1; padding: 20px; text-align: center; background: #fff; }
+        .lesson-item { padding: 10px; border-bottom: 1px solid #ddd; cursor: pointer; }
+        .lesson-item:hover { background: #e0e0e0; }
+        .lesson-item.active { background: #4e7df2; color: white; }
+        iframe, embed { width: 100%; height: 500px; border: none; }
+        .nav-buttons { margin-top: 20px; }
+    </style>
+</head>
+<body onload="loadCoursePlayer()">
+    <div id="top-bar">
+        <button onclick="window.location.href='progress.html'">&larr; Back to My Courses</button>
+        <h2 id="course-display-title" style="display:inline; margin-left: 20px;">Course Name</h2>
+    </div>
+
+    <div id="player-container">
+        <div id="playlist-sidebar">
+            <h3>Lessons</h3>
+            <div id="lesson-list"></div>
+        </div>
+
+        <div id="content-display">
+            <h3 id="current-lesson-title">Select a lesson to begin</h3>
+            <div id="media-container"></div>
+            
+            <div style="margin: 20px 0; padding: 10px; background: #eef2ff; border-radius: 8px;">
+                <label style="cursor: pointer; font-weight: bold;">
+                    <input type="checkbox" id="completionCheckbox" onchange="toggleLessonCompletion()"> 
+                    Mark this lesson as completed
+                </label>
+            </div>
+
+            <div class="nav-buttons">
+                <button id="prevBtn" onclick="changeLesson(-1)">Previous</button>
+                <button id="nextBtn" onclick="changeLesson(1)">Next Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/course-player.js"></script>
+</body>
+</html>

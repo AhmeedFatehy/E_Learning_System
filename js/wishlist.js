@@ -67,7 +67,6 @@ function showPaymentForm(courseId) {
     let course = courses.find(c => c.id === courseId);
     if (!course) return alert("Course not found!");
 
-    // إنشاء صندوق الدفع
     let formHtml = `
         <div id="paymentBox" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
             background:white; border:1px solid #ccc; padding:20px; z-index:999; border-radius:5px; width:300px;">
@@ -96,7 +95,6 @@ function buyCourse(courseId) {
     let course = courses.find(c => c.id === courseId);
     if (!course) return alert("Course not found!");
 
-    // جلب القيم من النموذج
     let cardNumber = document.getElementById("cardNumber").value.trim();
     let cardHolder = document.getElementById("cardHolder").value.trim();
     let expiryDate = document.getElementById("expiryDate").value.trim();
@@ -128,14 +126,12 @@ function buyCourse(courseId) {
         return;
     }
 
-    // إذا كل شيء صح، سجل الكورس للطالب
     let studentCourses = JSON.parse(localStorage.getItem("studentCourses_" + student.id) || "[]");
     if(!studentCourses.find(c => c.id === courseId)) {
         studentCourses.push({id: course.id, title: course.title, progress:0});
         localStorage.setItem("studentCourses_" + student.id, JSON.stringify(studentCourses));
     }
 
-    // إزالة من Wishlist
     removeItem(courseId);
     closePaymentBox();
     alert("تم الاشتراك بنجاح في " + course.title);
@@ -159,20 +155,17 @@ function buyCourse(courseId) {
     let course = courses.find(c => c.id === courseId);
     if (!course) return alert("Course not found!");
 
-    // ممكن تتحقق من بيانات البطاقة لو حابة
     // let cardNumber = document.getElementById("cardNumber").value; ...
 
-    // تسجيل الكورس للطالب
     let studentCourses = JSON.parse(localStorage.getItem("studentCourses_" + student.id) || "[]");
     if(!studentCourses.find(c => c.id === courseId)) {
         studentCourses.push({id: course.id, title: course.title, progress:0});
         localStorage.setItem("studentCourses_" + student.id, JSON.stringify(studentCourses));
     }
 
-    // إزالة من Wishlist
     removeItem(courseId);
     closePaymentBox();
-    alert("تم الاشتراك بنجاح في " + course.title);
+    alert("Enrolled in " + course.title);
 }
 
 // ==============================

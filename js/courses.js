@@ -148,7 +148,8 @@ function displayCourses() {
 
 // Function to view full details (You can link this to a modal or new page)
 function viewCourseDetails(id) {
-    const courses = JSON.parse(localStorage.getItem('courses')) || [];
+    window.location.href = `view-course.html?id=${id}`
+    /* const courses = JSON.parse(localStorage.getItem('courses')) || [];
     const course = courses.find(c => c.id === id);
     
     // For now, let's use a simple alert to show all info
@@ -157,7 +158,7 @@ function viewCourseDetails(id) {
         "Instructor: " + course.instructorName + "\n" +
         "Duration: " + course.duration + "\n" +
         "Description: " + course.description
-    );
+    ); */
 }
 
 function deleteCourse(id, updating=false) {
