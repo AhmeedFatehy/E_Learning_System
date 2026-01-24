@@ -5,27 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard</title>
     <link rel="stylesheet" href="css/admin.css">
-    <!-- <script>
-        (function() {
-            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
-
-            if (!loggedInUser) {
-                alert("Access Denied. Please log in first.");
-                window.location.href = 'login.html';
-                return;
-            }
-
-            if (loggedInUser.role !== 'admin') {
-                alert("Access Denied. Admins only.");
-                window.location.href = 'index.html'; // Redirect students to the landing page
-            }
-        })();
-    </script> -->
+    <script src="js/validateAdminLoggedIn.js"></script>
     <script src="js/profile.js"></script>
     <script src="js/categories.js"></script>
     <script src="js/courses.js" defer></script>
 </head>
-<body onload="loadCategories(); displayCourses(); populateAdminFilter();">
+<body onload="loadDashboardStats(); loadCategories(); displayCourses(); populateAdminFilter();">
     <div id="top-bar">
         <span class="logo">E-Learning</span>
 
@@ -41,21 +26,20 @@
                 <li>Courses</li>
                 <li>Categories</li>
                 <li onclick="window.location.href='admin-users.html'">Users</li>
-                <li>Progress</li>
+                <li onclick="window.location.href='admin-progress.html'">Progress</li>
             </ul>
         </div>
         
         <div id="main-content">
             
             <div class="container">
-                <h1>Welcome, Admin Ahmed!</h1>
-                
+                <h1 id="welcome-msg">Welcome, Admin <span id="adminNameDisplay">Ahmed</span>!</h1>
                 <div class="row">
                     <h3>Overview:</h3>
-                    <div class="card">120 Students</div>
-                    <div class="card">25 Courses</div>
-                    <div class="card">85 Enrollments</div>
-                    <div class="card">30 Wishlist</div>
+                    <div class="card" id="stat-students">0 Students</div>
+                    <div class="card" id="stat-courses">0 Courses</div>
+                    <div class="card" id="stat-enrollments">0 Enrollments</div>
+                    <div class="card" id="stat-wishlist">0 Wishlist</div>
                     <div class="clear"></div>
                 </div>
                 <hr>
