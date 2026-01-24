@@ -2,23 +2,29 @@ body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f9;
     margin: 0;
+    overflow-x: hidden;
 }
 
-/* Header */
 .header {
-     background-color: #2c3e50;
+    background-color: #2c3e50;
     color: white;
     padding: 15px 20px;
     height: 50px;
-    overflow: hidden;
-   
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
 }
+
 .header .logo {
     float: left;
 }
+
 .header .right {
     float: right;
 }
+
 .logout-btn {
     background-color: #990014;
     color: white;
@@ -27,33 +33,50 @@ body {
     cursor: pointer;
     border-radius: 4px;
 }
+
 .logout-btn:hover {
     background-color: #c0392b;
 }
-.clear { clear: both; }
 
-/* Sidebar */
+.clear {
+    clear: both;
+}
+
 .sidebar {
     width: 200px;
-    float: left;
     background-color: #34495e;
-    min-height: 100vh;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    height: calc(100vh - 50px);
+    overflow-y: auto;
 }
+
 .sidebar ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
+
 .sidebar li a {
     display: block;
     padding: 12px;
     color: white;
     text-decoration: none;
 }
-.sidebar li a.active, .sidebar li a:hover {
+
+.sidebar li a.active,
+.sidebar li a:hover {
     background-color: #101333;
 }
-/* Cards */
+
+.main-content {
+    margin-left: 200px;
+    padding: 20px;
+    padding-top: 80px;
+    min-height: 100vh;
+}
+
 .card {
     background-color: #fff;
     padding: 15px;
@@ -62,24 +85,31 @@ body {
     border-radius: 6px;
 }
 
-/* Stats */
 .stat {
     text-align: center;
     color: white;
     font-weight: bold;
     border-radius: 6px;
+    padding: 15px 10px;
 }
 
 .stat h2 {
     font-size: 30px;
-    margin-bottom: 5px;
+    margin: 0 0 5px;
 }
 
-.stat.total { background-color: #3498db; }
-.stat.completed { background-color: #2ecc71; }
-.stat.progress { background-color: #f1c40f; }
+.stat.total {
+    background-color: #3498db;
+}
 
-/* Recent Activities */
+.stat.completed {
+    background-color: #2ecc71;
+}
+
+.stat.progress {
+    background-color: #f1c40f;
+}
+
 #recentActivities li {
     background-color: #ecf0f1;
     padding: 8px;
@@ -91,6 +121,7 @@ body {
     text-decoration: none;
     color: #2c3e50;
 }
+
 #recentActivities li a:hover {
     text-decoration: underline;
 }
@@ -103,18 +134,18 @@ body {
     border-radius: 4px;
     cursor: pointer;
 }
+
 #noCoursesMessage button:hover {
     background-color: #1c5980;
 }
 
-/* Responsive: محتوى فقط يتغير */
-@media(max-width:768px){
-    .main-content {
-        margin-left: 210px; /* يبقى ثابت جنب Sidebar */
-        padding: 20px;
-        padding-top: 80px;
-    }
+@media (max-width: 768px) {
     .sidebar {
-        width: 180px; /* تصغير Sidebar لو الشاشة صغيرة */
+        width: 160px;
+    }
+
+    .main-content {
+        margin-left: 160px;
+        padding-top: 80px;
     }
 }
