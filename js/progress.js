@@ -1,6 +1,4 @@
-// ==============================
 // Initialize Progress Page
-// ==============================
 function initProgress() {
     const student = JSON.parse(localStorage.getItem("loggedInUser") || '{"id":1,"name":"Nesma"}');
     document.getElementById("studentName").innerText = "Welcome, " + student.name;
@@ -8,9 +6,7 @@ function initProgress() {
     loadProgress();
 }
 
-// ==============================
-// Load and display enrolled courses with video contents
-// ==============================
+// Load and display enrolled courses
 function loadProgress() {
     const container = document.getElementById("progressContainer");
     container.innerHTML = "";
@@ -48,10 +44,8 @@ function loadProgress() {
     });
 }
 
-// ==============================
-// Update Progress for a course
-// ==============================
-function updateProgress(courseId) {
+// Update Progress for a course (Was made for test purpuses)
+/* function updateProgress(courseId) {
     const student = JSON.parse(localStorage.getItem("loggedInUser"));
     const enrolled = JSON.parse(localStorage.getItem("studentCourses_" + student.id) || "[]");
     const course = enrolled.find(c => c.id === courseId);
@@ -69,11 +63,9 @@ function updateProgress(courseId) {
     course.progress = newProgress;
     localStorage.setItem("studentCourses_" + student.id, JSON.stringify(enrolled));
     loadProgress();
-}
+} */
 
-// ==============================
 // Logout
-// ==============================
 function logout() {
     localStorage.removeItem("loggedInUser");
     window.location.href = "../login.html";

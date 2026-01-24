@@ -75,7 +75,7 @@ function login() {
         error.innerHTML = "Invalid email or password.";
         return;
     }
-    // Save user ID only not al user info <==============
+    
     localStorage.setItem("loggedInUser", JSON.stringify(user));
 
     if (user.role === "student") {

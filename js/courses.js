@@ -33,32 +33,57 @@ function findCourseByTitle(title){
     return -1;
 }
 
+// Helper function to show/hide errors
+function displayCourseError(message) {
+    const container = document.getElementById("courseErrorContainer");
+    const textSpan = document.getElementById("courseErrorText");
+    
+    if (message) {
+        textSpan.innerText = "⚠️ " + message;
+        container.style.display = "block"; // Show the div
+        // Auto-scroll to error so admin sees it
+        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+        container.style.display = "none"; // Hide the div
+    }
+}
+
 function saveCourse(e, updating){
     e.preventDefault();
     let courseForm = document.forms[0];
     let courseTitle = courseForm["courseTitle"].value
     if(!validateCourseTitle(courseTitle)){
+        displayCourseError("Invalid Course Title. Use letters and numbers (3-50 chars).");
         return;
     }
     if(!updating && findCourseByTitle(courseTitle)!=-1){
+        displayCourseError("Course Title already found!!");
         return;
     }
     let categoryId = document.getElementById("courseCategorySelect").value
-    console.log(categoryId)
+    //console.log(categoryId)
     if(categoryId === ""){
+        displayCourseError("Please select a category for the course.");
         return;
     }
     let instructorName = courseForm["courseInstructor"].value
     if(!validatePersonName(instructorName)){
+        displayCourseError("Invalid Instructor Name. Please use letters only.");
         return;
     }
     let description = courseForm["courseDescription"].value
+    if (description.length < 100) {
+        displayCourseError("Description is too short (minimum 100 characters).");
+        return;
+    }
     let price = parseFloat(courseForm["coursePrice"].value)
-    if(price<0){
+    if (isNaN(price) || price < 0) {
+        displayCourseError("Price must be a valid positive number.");
         return;
     }
     let duration = courseForm["courseDuration"].value
-    if(duration<0 || duration>200){
+   if (duration < 1 || duration > 200) {
+        displayCourseError("Duration must be between 1 and 200 hours.");
         return;
     }
     let imgURL = courseForm["courseImage"].value
@@ -71,18 +96,18 @@ function saveCourse(e, updating){
         courseId = Number(courseForm.getAttribute("data-edit-id"));
         let idx = findCourseByTitle(courseTitle)
         if (idx !== -1 && courses[idx].id!=courseId) {
-            alert("Title exists!");
+            displayCourseError("Another course already exists with this title.");
             return;
         }
     } else {
         // Check for duplicates only on new entries
         if (findCourseByTitle(courseTitle) !== -1) {
-            alert("Title exists!");
+            displayCourseError("A course with this title already exists.");
             return;
         }
         courseId = Date.now();
     }
-    console.log(categoryId)
+    //console.log(categoryId)
     let courseObj = {
         "id":courseId,
         "title":courseTitle,
@@ -100,17 +125,17 @@ function saveCourse(e, updating){
         courses[index] = courseObj;
     } else {
         courses.push(courseObj);
-        courses = courses.sort((c1, c2)=>{return c1.title.localeCompare(c2.title)});
     }
+    courses = courses.sort((c1, c2)=>{return c1.title.localeCompare(c2.title)});
     localStorage.setItem('courses', JSON.stringify(courses));
+    displayCourseError(null)
     alert("Course " + courseObj.title + " added successfully..")
     window.location.href="admin.html"
 }
 
-
-
 function displayCourses() {
-    const courses = JSON.parse(localStorage.getItem('courses')) || [];
+    let courses = JSON.parse(localStorage.getItem('courses')) || [];
+    const categoryFilter = document.getElementById("adminCategoryFilter").value;
     const categories = JSON.parse(localStorage.getItem('categories')) || [];
     const container = document.getElementById("courseListContainer");
     
@@ -120,6 +145,9 @@ function displayCourses() {
         container.innerHTML = "<p>No courses found. Add your first one!</p>";
         return;
     }
+    courses = courses.filter(c => {
+        return categoryFilter === "all" || c.categoryId == categoryFilter;
+    });
 
     courses.forEach(course => {
         // Find the category name by matching the ID
@@ -132,7 +160,7 @@ function displayCourses() {
         courseCard.style.cssText = "border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; background: #fff;";
 
         courseCard.innerHTML = `
-            <div style="cursor:pointer;" onclick="viewCourseDetails(${course.id})">
+            <div style="cursor:pointer;">
                 <strong style="font-size: 16px;">${course.title} | By ${course.instructorName}</strong><br>
                 <small style="color: #666;">Category: ${categoryName}</small>
                 <div style="color: #2d3e61; font-weight: bold; margin-top: 5px;">EGP ${course.price}</div>
@@ -146,10 +174,10 @@ function displayCourses() {
     });
 }
 
-// Function to view full details (You can link this to a modal or new page)
-function viewCourseDetails(id) {
+// Function to view full details (could be used to view course details at event onclick(courseId))
+/*function viewCourseDetails(id) {
     window.location.href = `view-course.html?id=${id}`
-    /* const courses = JSON.parse(localStorage.getItem('courses')) || [];
+     const courses = JSON.parse(localStorage.getItem('courses')) || [];
     const course = courses.find(c => c.id === id);
     
     // For now, let's use a simple alert to show all info
@@ -158,11 +186,11 @@ function viewCourseDetails(id) {
         "Instructor: " + course.instructorName + "\n" +
         "Duration: " + course.duration + "\n" +
         "Description: " + course.description
-    ); */
-}
+    ); 
+}*/
 
-function deleteCourse(id, updating=false) {
-    if (updating || confirm("Are you sure you want to delete this course?")) {
+function deleteCourse(id) {
+    if (confirm("Are you sure you want to delete this course?")) {
         let courses = JSON.parse(localStorage.getItem('courses')) || [];
         courses = courses.filter(c => c.id !== id);
         localStorage.setItem('courses', JSON.stringify(courses));
@@ -171,7 +199,7 @@ function deleteCourse(id, updating=false) {
 }
 
 
-function addContentToList() {
+/* function addContentToList() { // <==========> replaced with addContentToTemp(e) function.
     const title = document.getElementById("contentTitle").value;
     const type = document.getElementById("contentType").value;
     const url = document.getElementById("contentUrl").value;
@@ -183,11 +211,12 @@ function addContentToList() {
         document.getElementById("contentTitle").value = "";
         document.getElementById("contentUrl").value = "";
     }
-}
+} */
 
 function renderContentPreview() {
     const list = document.getElementById("contentListPreview");
     list.innerHTML = "";
+    console.log(tempContents)
     tempContents.forEach((item, index) => {
         list.innerHTML += `
             <li>
@@ -226,6 +255,7 @@ function removeTempContent(index) {
     renderContentPreview();
 }
 
+// Used when updating a course, to fill its old data
 function loadCourseData(){
     // 1. Get ID from URL
     const urlParams = new URLSearchParams(window.location.search);
@@ -247,7 +277,16 @@ function loadCourseData(){
         tempContents = course.contents || [];
         renderContentPreview();
         // Store the ID in a hidden way so the "Save" function knows which one to update
-        document.getElementById("addCourseForm").setAttribute("data-edit-id", courseId);
-        
+        document.getElementById("addCourseForm").setAttribute("data-edit-id", courseId); 
     }
+}
+
+
+function populateAdminFilter() {
+    const categories = JSON.parse(localStorage.getItem("categories")) || [];
+    const filterSelect = document.getElementById("adminCategoryFilter");
+    
+    categories.forEach(cat => {
+        filterSelect.innerHTML += `<option value="${cat.id}">${cat.Name}</option>`;
+    });
 }

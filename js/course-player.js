@@ -54,8 +54,9 @@ function getEmbedUrl(url) {
         // Already an embed link
         return url;
     }
-    
-    return `https://www.youtube.com/embed/${videoId}`;
+    if(videoId)
+        return `https://www.youtube.com/embed/${videoId}`;
+    else return videoId;
 }
 
 function renderLesson(index) {
@@ -86,9 +87,9 @@ function renderLesson(index) {
                 </iframe>`;
         } else {
             container.innerHTML = `<div style="padding:50px; background:#ffebee; color:#c62828;">
-                ⚠️ <strong>Error:</strong> This YouTube link is invalid or incorrectly formatted.
-            </div>`;
-        }
+                                        ⚠️ <strong>Error:</strong> This YouTube link is invalid or incorrectly formatted.
+                                    </div>`;
+            }
     } else if (lesson.type === 'pdf') {
         const googleViewerUrl = `https://docs.google.com/gview?url=${lesson.url}&embedded=true`;
         container.innerHTML = `<iframe src="${googleViewerUrl}" width="80%" height="700px" frameborder="0"></iframe>`;

@@ -43,7 +43,6 @@ function initDashboard() {
         noCoursesMsg.style.display = "none";
     }
 
-    // عرض آخر 3 كورسات مع رابط للـ progress
     courses.slice(-3).reverse().forEach(course => {
         let li = document.createElement("li");
         li.innerHTML = `<a href="progress.html?courseId=${course.id}">${course.title}</a> - ${course.progress}% completed`;
