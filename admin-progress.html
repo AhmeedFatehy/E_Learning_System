@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Progress Tracker | Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        .progress-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .student-selector { margin-bottom: 30px; padding: 15px; background: #f4f7fe; border-radius: 8px; }
+        .course-progress-card { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .bar-bg { background: #e0e0e0; height: 20px; border-radius: 10px; width: 100%; margin: 10px 0; overflow: hidden; }
+        .bar-fill { height: 100%; background: #4e7df2; transition: width 0.5s ease-in-out; }
+        .lesson-count { font-size: 0.9em; color: #666; }
+    </style>
+</head>
+<body onload="initProgressPage()">
+    <div id="top-bar">
+        <span class="logo">E-Learning Admin</span>
+        <button class="logout-btn" onclick="logout()" style="background:#a73434;">Logout</button>
+    </div>
+
+    <div id="wrapper">
+        <div id="sidebar">
+            <ul class="nav-links">
+                <li onclick="window.location.href='admin.html'">Dashboard</li>
+                <li>Courses</li>
+                <li>Categories</li>
+                <li onclick="window.location.href='admin-users.html'">Users</li>
+                <li class="active">Progress</li>
+            </ul>
+        </div>
+
+        <div id="main-content" style="padding: 30px;">
+            <h2>Student Progress Tracker</h2>
+            
+            <div class="student-selector">
+                <label><strong>Select a Student:</strong></label>
+                <select id="studentDropdown" onchange="loadStudentProgress()" style="padding: 8px; width: 250px;">
+                    <option value="">-- Choose a Student --</option>
+                </select>
+            </div>
+
+            <div id="progress-results" class="progress-container" style="display: none;">
+                <h3 id="selectedStudentName">Course Progress</h3>
+                <div id="coursesListArea"></div>
+            </div>
+
+            <div id="no-data-msg" style="text-align: center; margin-top: 50px; color: #888;">
+                <p>Please select a student to view their detailed progress.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-progress.js"></script>
+</body>
+</html>

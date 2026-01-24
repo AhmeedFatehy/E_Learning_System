@@ -5,22 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add New Course</title>
     <link rel="stylesheet" href="css/course.css">
-    <!-- <script>
-        (function() {
-            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    <script src="js/validateAdminLoggedIn.js"></script>
 
-            if (!loggedInUser) {
-                alert("Access Denied. Please log in first.");
-                window.location.href = 'login.html';
-                return;
-            }
-
-            if (loggedInUser.role !== 'admin') {
-                alert("Access Denied. Admins only.");
-                window.location.href = 'index.html'; // Redirect students to the landing page
-            }
-        })();
-    </script> -->
 </head>
 <body onload="populateCategoryDropdown(); loadCourseData();">
     <div class="container" style="padding: 50px;">

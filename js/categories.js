@@ -1,3 +1,33 @@
+function loadDashboardStats() {
+    const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const courses = JSON.parse(localStorage.getItem("courses")) || [];
+
+    // 1. Update Welcome Name
+    document.getElementById("adminNameDisplay").innerText = currentUser.name;
+
+    // 2. Count Students vs Admins
+    const studentCount = users.filter(u => u.role === 'student').length;
+
+    // 3. Count Total Enrollments and Wishlist items across ALL users
+    let totalEnrollments = 0;
+    let totalWishlistItems = 0;
+
+    // We look through every student's specific storage keys
+    users.forEach(user => {
+        const enrollments = JSON.parse(localStorage.getItem("studentCourses_" + user.id)) || [];
+        const wishlist = JSON.parse(localStorage.getItem("wishlist_" + user.id)) || [];
+        
+        totalEnrollments += enrollments.length;
+        totalWishlistItems += wishlist.length;
+    });
+
+    // 4. Update the UI
+    document.getElementById("stat-students").innerText = `${studentCount} Students`;
+    document.getElementById("stat-courses").innerText = `${courses.length} Courses`;
+    document.getElementById("stat-enrollments").innerText = `${totalEnrollments} Enrollments`;
+    document.getElementById("stat-wishlist").innerText = `${totalWishlistItems} Wishlist Items`;
+}
 
 function addCategory(e){
     e.preventDefault();

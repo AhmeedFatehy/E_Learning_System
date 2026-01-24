@@ -29,6 +29,12 @@ function displayUsers() {
 }
 
 function deleteUser(id) {
+    // Check if the target ID is the same as the logged-in user
+    const currentUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (id === currentUser.id) {
+        alert("Security Alert: You cannot delete your own account while logged in.");
+        return;
+    }
     if(confirm("Permanently remove this user?")) {
         let users = JSON.parse(localStorage.getItem("users")) || [];
         users = users.filter(u => u.id !== id);
