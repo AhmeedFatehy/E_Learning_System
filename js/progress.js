@@ -32,19 +32,16 @@ function loadProgress() {
         card.className = "card";
 
         card.innerHTML = `
-            <img src="${courseData?.imgURL || '../images/default-course.png'}" alt="${course.title}">
+            <img src="${courseData?.imgURL || '../images/js.png'}" alt="${course.title}">
             <h4>${course.title}</h4>
             <p>${courseData?.description || ''}</p>
             <p><b>Duration:</b> ${courseData?.duration || ''}</p>
             <p><b>Price:</b> ${courseData?.price === 0 ? 'Free' : '$' + courseData.price}</p>
-            <p>Progress: ${progress}% ${progress === 100 ? '(Completed)' : ''}</p>
-            <progress value="${progress}" max="100"></progress>
-            <button class="update-btn" onclick="updateProgress(${course.id})">Update Progress</button>
-            <div class="course-contents">
-                ${courseData?.contents?.map((vid, i) => 
-                    `<video width="300" height="180" controls src="${vid}">Video ${i+1}</video>`
-                ).join('') || '<p>No content available.</p>'}
+            <div class="progress-bg" style="background:#ddd; height:10px;">
+                <div class="progress-fill" style="background:green; width:${progress}%; height:100%;"></div>
             </div>
+            <p>${progress}% Completed</p>
+            <button class="update-btn" onclick="window.location.href='view-course.html?id=${course.id}'">Resume Course</button>
         `;
 
         container.appendChild(card);

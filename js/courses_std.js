@@ -80,7 +80,7 @@ function displayCourses(listData) {
     <p><b>Duration:</b> ${course.duration}</p>
     <p><b>Price:</b> ${course.price === 0 ? "Free" : "$" + course.price}</p>
 
-    <button class="wish-btn" onclick="addToWishlist(${course.id})">Wishlist</button>
+    <button class="wish-btn" onclick="addToWishlist(${course.id})" ${isEnrolled ? "disabled" : ""}>Wishlist</button>
     <button class="enroll-btn" onclick="showPaymentForm(${course.id})" ${isEnrolled ? "disabled" : ""}>Enroll</button>
 
     <div class="status" id="status_${course.id}">
@@ -146,7 +146,7 @@ function cancelEnrollment(courseId) {
     if (paymentDiv) paymentDiv.innerHTML = "";
 
     displayCourses(); // Refresh list
-    alert("تم إلغاء تسجيلك في الكورس بنجاح.");
+    alert("Enrollment Cancelled...");
 }
 // ==============================
 // Payment / Enroll
@@ -156,7 +156,6 @@ function showPaymentForm(courseId) {
     const courses = JSON.parse(localStorage.getItem("courses") || "[]");
     const course = courses.find(c => c.id === courseId);
 
-    // تحقق إذا كان مسجل مسبقًا
     const enrolled = JSON.parse(localStorage.getItem("studentCourses_" + student.id) || [])
         .find(c => c.id === courseId);
     if (enrolled) {
@@ -164,13 +163,11 @@ function showPaymentForm(courseId) {
         return;
     }
 
-    // إذا الكورس مجاني، اشترك مباشرة بدون نموذج الدفع
     if (course.price === 0) {
-        processPayment(courseId, true); // نمرر true ليدل على أنه مجاني
+        processPayment(courseId, true); 
         return;
     }
 
-    // إذا الكورس مدفوع، اعرض نموذج الدفع
     document.getElementById(`payment_${courseId}`).innerHTML = `
         <input placeholder="Cardholder Name" id="name_${courseId}">
         <input placeholder="Card Number" id="number_${courseId}">
@@ -186,10 +183,7 @@ function processPayment(courseId, isFree = false) {
     const courses = JSON.parse(localStorage.getItem("courses") || "[]");
     const course = courses.find(c => c.id === courseId);
 
-    // إذا الكورس مدفوع، يمكن هنا إضافة تحقق من الدفع (اختياري)
     if (!isFree) {
-        // يمكن التحقق من صحة بيانات الدفع هنا
-        // حاليًا مجرد محاكاة
         const cardName = document.getElementById(`name_${courseId}`).value;
         if (!cardName) {
             alert("Please enter cardholder name");
@@ -197,11 +191,9 @@ function processPayment(courseId, isFree = false) {
         }
     }
 
-    // إضافة الكورس للمسجلين
     studentCourses.push({ id: course.id, title: course.title, progress: 0 });
     localStorage.setItem("studentCourses_" + student.id, JSON.stringify(studentCourses));
 
-    // تحديث الواجهة
     document.getElementById(`payment_${courseId}`).innerHTML = "";
     document.getElementById(`status_${courseId}`).innerHTML = `
         <span class='enrolled-text'>You are enrolled</span>
