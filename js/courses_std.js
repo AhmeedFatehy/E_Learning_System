@@ -203,3 +203,9 @@ function processPayment(courseId, isFree = false) {
         <button class="cancel-btn" onclick="cancelEnrollment(${courseId})">Cancel</button>
     `;
 }
+
+// Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "../login.html";
+}

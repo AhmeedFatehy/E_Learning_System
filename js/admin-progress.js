@@ -41,10 +41,9 @@ function loadStudentProgress() {
     // 3. Render Each Course
     enrollments.forEach(enr => {
         const courseInfo = courses.find(c => c.id === enr.id);
-        const progress = enr.progress || 0;
         const totalLessons = courseInfo ? courseInfo.contents.length : 0;
         const finished = enr.completedLessons ? enr.completedLessons.length : 0;
-
+        const progress = (totalLessons>0)?parseInt((finished/totalLessons)*100):0;
         listArea.innerHTML += `
             <div class="course-progress-card">
                 <div style="display: flex; justify-content: space-between;">
