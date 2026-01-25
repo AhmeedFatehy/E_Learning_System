@@ -45,7 +45,12 @@ function initDashboard() {
 
     courses.slice(-3).reverse().forEach(course => {
         let li = document.createElement("li");
-        li.innerHTML = `<a href="progress.html?courseId=${course.id}">${course.title}</a> - ${course.progress}% completed`;
+        const allCourses = JSON.parse(localStorage.getItem("courses"));
+        const courseInfo = allCourses.find(c => c.id === course.id);
+        const totalLessons = courseInfo ? courseInfo.contents.length : 0;
+        const finished = course.completedLessons ? course.completedLessons.length : 0;
+        const progress = (totalLessons>0)?parseInt((finished/totalLessons)*100):0;
+        li.innerHTML = `<a href="view-course.html?id=${course.id}">${course.title}</a> - ${progress}% completed`;
         recentList.appendChild(li);
     });
 }
